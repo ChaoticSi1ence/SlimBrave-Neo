@@ -868,13 +868,15 @@ CATEGORIES = [
 
             {"name": "Enforce Fingerprinting Protection", "key": "DefaultBraveFingerprintingV2Setting", "value": 3, "desc": "Pins Shields fingerprinting protection on as managed policy, so it can't be turned off per site. Per-API exceptions (Brave's compatibility list or your own Shields toggles) still apply, and sites with Shields off are not covered."},
 
-            {"name": "Force HTTPS Upgrades (Strict; not enforced on Brave's HTTPS-First rollout)", "key": "DefaultBraveHttpsUpgradeSetting", "value": 2, "desc": "Always upgrades connections to HTTPS; sites that can't serve it show a warning instead of falling back to HTTP. Brave has moved all desktop channels to Chromium's HTTPS-First mode, where this only presets that setting once; Limit or Disable Variations keeps it enforced."},
+            {"name": "Force HTTPS Upgrades (Strict; not enforced on Brave's HTTPS-First rollout)", "key": "DefaultBraveHttpsUpgradeSetting", "value": 2, "desc": "Always upgrades connections to HTTPS; sites that can't serve it show a warning instead of falling back to HTTP. Brave has moved all desktop channels to Chromium's HTTPS-First mode, where this only presets that setting once; Enforce HTTPS-First Mode locks it there."},
+
+            {"name": "Enforce HTTPS-First Mode (Strict)", "key": "HttpsOnlyMode", "value": "force_enabled", "desc": "Locks 'Always use secure connections' on in Strict mode, where Brave now upgrades to HTTPS: sites without HTTPS show a warning before loading over HTTP, local-network ones and sites with Shields down included. The lock Force HTTPS Upgrades no longer gives."},
 
             {"name": "Cap Referrers (Strict Origin)", "key": "DefaultBraveReferrersSetting", "value": 2, "group": "referrers", "desc": "Caps the Referer header at the origin for cross-origin requests, as Brave already does by default, and locks it: per-site exceptions stop applying, including any Brave's compatibility list adds to fix sites. Mutually exclusive with Allow Permissive Referrers."},
 
             {"name": "Allow Permissive Referrers (unsafe-url)", "key": "DefaultBraveReferrersSetting", "value": 1, "group": "referrers", "desc": "Sends your full referring URL cross-origin when a site requests it. Compatibility escape hatch only - this weakens privacy and is excluded from every preset. Mutually exclusive with Cap Referrers."},
 
-            {"name": "Forget First-Party Storage on Close", "key": "DefaultBraveRemember1PStorageSetting", "value": 2, "desc": "Clears a site's cookies and storage when you close its last tab - sites forget you (and your logins) between visits. From Brave 1.101 their tabs are not reopened at startup, and on 1.101-1.102 a tab group of them can crash Brave at launch: with tab groups, open the New Tab page on startup."},
+            {"name": "Forget First-Party Storage on Close", "key": "DefaultBraveRemember1PStorageSetting", "value": 2, "desc": "Clears a site's cookies and storage when you close its last tab - sites forget you (and your logins) between visits. From Brave 1.101 their tabs are not reopened at startup (Nightly 1.104 reopens them again)."},
 
         ],
     },

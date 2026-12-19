@@ -38,6 +38,7 @@
         "DefaultBraveAdblockSetting": 2,
         "DefaultBraveFingerprintingV2Setting": 3,
         "DefaultBraveHttpsUpgradeSetting": 2,
+        "HttpsOnlyMode": "force_enabled",
         "DefaultBraveReferrersSetting": 2,
         "DefaultBraveRemember1PStorageSetting": 2,
         "BackgroundModeEnabled": false,

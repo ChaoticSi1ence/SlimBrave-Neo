@@ -3277,6 +3277,7 @@ V195_PRESET_POLICIES = {
         "EmailAliasesEnabled": False,
         "EnableMediaRouter": False,
         "ExtensionInstallTypeBlocklist": ['command_line'],
+        "HttpsOnlyMode": "force_enabled",
         "MetricsReportingEnabled": False,
         "NetworkPredictionOptions": 2,
         "OriginKeyedProcessesEnabled": True,
@@ -3446,6 +3447,27 @@ def test_strict_https_row_names_the_rollout_gap(mod):
     for preset in PRESETS:
         features = json.loads(preset.read_text(encoding="utf-8"))["Features"]
         assert "ChromeVariations" not in features, preset.name
+
+
+def test_strict_https_is_locked_on_the_rollout(mod):
+    """HttpsOnlyMode = force_enabled locks HTTPS-First in Strict mode where
+    Brave's own key is read only once (AUDIT HttpsOnlyMode row, run on
+    1.101.67), so every preset that asks for strict HTTPS carries both, and
+    the Brave row's description points at the lock."""
+    rows = [f for c in mod.CATEGORIES for f in c["features"]
+            if f["key"] == "HttpsOnlyMode"]
+    assert [r["value"] for r in rows] == ["force_enabled"]
+    brave = next(f for c in mod.CATEGORIES for f in c["features"]
+                 if f["key"] == "DefaultBraveHttpsUpgradeSetting" and f["value"] == 2)
+    assert rows[0]["name"].split(" (")[0] in brave["desc"]
+    assert "Limit or Disable Variations keeps it enforced" not in brave["desc"]
+    strict = 0
+    for preset in PRESETS:
+        features = json.loads(preset.read_text(encoding="utf-8"))["Features"]
+        if features.get("DefaultBraveHttpsUpgradeSetting") == 2:
+            strict += 1
+            assert features.get("HttpsOnlyMode") == "force_enabled", preset.name
+    assert strict
 
 
 # ---------------------------------------------------------------------------
