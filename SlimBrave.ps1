@@ -258,6 +258,8 @@ $privacyFeatures = @(
        Tip = "Keeps every site in its own process, as Brave already does on desktop, and stops brave://flags#site-isolation-trial-opt-out or --disable-site-isolation-trials from turning it off. Takes effect after a restart." },
     @{ Name = "Isolate Subdomains in Separate Processes"; Key = "OriginKeyedProcessesEnabled"; Value = 1; Type = "DWord"
        Tip = "Puts each origin (for example mail.example.com and docs.example.com) in its own process rather than one per site, for stronger protection against Spectre-style leaks between subdomains. Uses more processes and memory. Takes effect after a restart. A brave://flags setting overrides it." },
+    @{ Name = "Clear History, Cookies and Cache on Exit"; Key = "ClearBrowsingDataOnExitList"; Value = @("browsing_history", "download_history", "cookies_and_other_site_data", "cached_images_and_files"); Type = "List"
+       Tip = "Deletes browsing and download history, cookies, site data and cache when a profile's last window closes, signing you out of every site; tabs left open still reopen. Skipped if a private window closes last, or on a crash or OS shutdown. Without Disable Sync, history and tab sync stop." },
     @{ Name = "Block Dynamic Code in the Browser Process"; Key = "DynamicCodeSettings"; Value = 1; Type = "DWord"
        Tip = "Stops Brave's main process from creating or changing executable memory (Arbitrary Code Guard), which blocks injected shellcode and code-patching hooks there. Some antivirus, printer-driver or input-method software that loads into Brave may fail or crash it; untick this if so." }
 )
@@ -366,7 +368,7 @@ $accessControlFeatures = @(
     @{ Name = "Disable Guest Mode"; Key = "BrowserGuestModeEnabled"; Value = 0; Type = "DWord"
        Tip = "Removes guest browsing sessions: off-the-record windows that keep no history and run without your profile's extensions. Disable Incognito Mode does not remove them. These policies still apply inside guest windows." },
     @{ Name = "Prevent Deleting History"; Key = "AllowDeletingBrowserHistory"; Value = 0; Type = "DWord"
-       Tip = "Stops anyone deleting browsing and download history in History, Downloads or Clear browsing data; Brave's clear-on-exit keeps them too. Brave's Local history retention setting (brave://settings/privacy) can still expire history after as little as a day, and SlimBrave cannot lock it." },
+       Tip = "Stops anyone deleting browsing and download history in History, Downloads or Clear browsing data; clear-on-exit keeps them too. Brave's Local history retention setting (brave://settings/privacy) can still expire history after as little as a day, and SlimBrave cannot lock it." },
     @{ Name = "Block All Extensions"; Key = "ExtensionInstallBlocklist"; Value = @("*"); Type = "List"
        Tip = "Blocks installation of every extension and disables ones already installed. For lockdown/parental setups - a proxy or VPN extension would bypass DNS filtering." },
     @{ Name = "Block Sideloaded (External) Extensions"; Key = "BlockExternalExtensions"; Value = 1; Type = "DWord"
@@ -396,7 +398,7 @@ $shieldsContentFeatures = @(
     @{ Name = "Allow Permissive Referrers (unsafe-url)"; Key = "DefaultBraveReferrersSetting"; Value = 1; Type = "DWord"; Group = "referrers"
        Tip = "Sends your full referring URL cross-origin when a site requests it. Compatibility escape hatch only - this weakens privacy and is excluded from every preset. Mutually exclusive with Cap Referrers." },
     @{ Name = "Forget First-Party Storage on Close"; Key = "DefaultBraveRemember1PStorageSetting"; Value = 2; Type = "DWord"
-       Tip = "Clears a site's cookies and storage when you close its last tab - sites forget you (and your logins) between visits. From Brave 1.101 their tabs are not reopened at startup (Nightly 1.104 reopens them again)." }
+       Tip = "Clears a site's cookies and storage when you close its last tab - sites forget you (and your logins) between visits. A site whose tab Brave reopens at startup keeps its data." }
 )
 
 $braveFeatures = @(
@@ -543,7 +545,13 @@ $script:embeddedPresets = [ordered]@{
         "XSLTEnabled": false,
         "DefaultJavaScriptOptimizerSetting": 2,
         "SitePerProcess": true,
-        "OriginKeyedProcessesEnabled": true
+        "OriginKeyedProcessesEnabled": true,
+        "ClearBrowsingDataOnExitList": [
+            "browsing_history",
+            "download_history",
+            "cookies_and_other_site_data",
+            "cached_images_and_files"
+        ]
     }
 }
 '@
