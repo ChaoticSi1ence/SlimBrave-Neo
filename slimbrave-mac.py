@@ -757,6 +757,8 @@ CATEGORIES = [
 
             {"name": "Isolate Subdomains in Separate Processes", "key": "OriginKeyedProcessesEnabled", "value": True, "desc": "Puts each origin (for example mail.example.com and docs.example.com) in its own process rather than one per site, for stronger protection against Spectre-style leaks between subdomains. Uses more processes and memory. Takes effect after a restart. A brave://flags setting overrides it."},
 
+            {"name": "Clear History, Cookies and Cache on Exit", "key": "ClearBrowsingDataOnExitList", "value": ["browsing_history", "download_history", "cookies_and_other_site_data", "cached_images_and_files"], "desc": "Deletes browsing and download history, cookies, site data and cache when a profile's last window closes, signing you out of every site; tabs left open still reopen. Skipped if a private window closes last, or on a crash or OS shutdown. Without Disable Sync, history and tab sync stop."},
+
             # DynamicCodeSettings is chrome.win only: SlimBrave.ps1 alone offers it.
         ],
     },
@@ -808,7 +810,7 @@ CATEGORIES = [
 
             {"name": "Disable Guest Mode", "key": "BrowserGuestModeEnabled", "value": False, "desc": "Removes guest browsing sessions: off-the-record windows that keep no history and run without your profile's extensions. Disable Incognito Mode does not remove them. These policies still apply inside guest windows."},
 
-            {"name": "Prevent Deleting History", "key": "AllowDeletingBrowserHistory", "value": False, "desc": "Stops anyone deleting browsing and download history in History, Downloads or Clear browsing data; Brave's clear-on-exit keeps them too. Brave's Local history retention setting (brave://settings/privacy) can still expire history after as little as a day, and SlimBrave cannot lock it."},
+            {"name": "Prevent Deleting History", "key": "AllowDeletingBrowserHistory", "value": False, "desc": "Stops anyone deleting browsing and download history in History, Downloads or Clear browsing data; clear-on-exit keeps them too. Brave's Local history retention setting (brave://settings/privacy) can still expire history after as little as a day, and SlimBrave cannot lock it."},
 
             {"name": "Block All Extensions", "key": "ExtensionInstallBlocklist", "value": ["*"], "desc": "Blocks installation of every extension and disables ones already installed. For lockdown/parental setups - a proxy or VPN extension would bypass DNS filtering."},
 
@@ -876,7 +878,7 @@ CATEGORIES = [
 
             {"name": "Allow Permissive Referrers (unsafe-url)", "key": "DefaultBraveReferrersSetting", "value": 1, "group": "referrers", "desc": "Sends your full referring URL cross-origin when a site requests it. Compatibility escape hatch only - this weakens privacy and is excluded from every preset. Mutually exclusive with Cap Referrers."},
 
-            {"name": "Forget First-Party Storage on Close", "key": "DefaultBraveRemember1PStorageSetting", "value": 2, "desc": "Clears a site's cookies and storage when you close its last tab - sites forget you (and your logins) between visits. From Brave 1.101 their tabs are not reopened at startup (Nightly 1.104 reopens them again)."},
+            {"name": "Forget First-Party Storage on Close", "key": "DefaultBraveRemember1PStorageSetting", "value": 2, "desc": "Clears a site's cookies and storage when you close its last tab - sites forget you (and your logins) between visits. A site whose tab Brave reopens at startup keeps its data."},
 
         ],
     },

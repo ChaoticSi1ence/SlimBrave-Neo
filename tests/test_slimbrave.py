@@ -3263,6 +3263,7 @@ V195_PRESET_POLICIES = {
         "BraveWaybackMachineEnabled": False,
         "BraveWebDiscoveryEnabled": False,
         "BrowserSignin": 0,
+        "ClearBrowsingDataOnExitList": ['browsing_history', 'download_history', 'cookies_and_other_site_data', 'cached_images_and_files'],
         "DefaultBraveAdblockSetting": 2,
         "DefaultBraveFingerprintingV2Setting": 3,
         "DefaultBraveHttpsUpgradeSetting": 2,
@@ -3468,6 +3469,31 @@ def test_strict_https_is_locked_on_the_rollout(mod):
             strict += 1
             assert features.get("HttpsOnlyMode") == "force_enabled", preset.name
     assert strict
+
+
+def test_clear_on_exit_row_and_its_presets(mod):
+    """ClearBrowsingDataOnExitList clears history, downloads, cookies and
+    cache at exit (AUDIT row, run on 1.101.68, 1.102.72 and 1.103.56). It
+    never lists site_settings, which would wipe per-site Shields settings,
+    and never sits in a preset beside AllowDeletingBrowserHistory = false,
+    which voids its history and downloads half."""
+    rows = [f for c in mod.CATEGORIES for f in c["features"]
+            if f["key"] == "ClearBrowsingDataOnExitList"]
+    assert [r["value"] for r in rows] == [[
+        "browsing_history", "download_history",
+        "cookies_and_other_site_data", "cached_images_and_files"]]
+    carriers = []
+    for preset in PRESETS:
+        features = json.loads(preset.read_text(encoding="utf-8"))["Features"]
+        if "ClearBrowsingDataOnExitList" in features:
+            carriers.append(preset.name)
+            assert features["ClearBrowsingDataOnExitList"] == rows[0]["value"], preset.name
+            assert "AllowDeletingBrowserHistory" not in features, preset.name
+    assert carriers == ["Maximum Privacy Preset.json"]
+    keep = next(f for c in mod.CATEGORIES for f in c["features"]
+                if f["key"] == "AllowDeletingBrowserHistory")
+    assert "clear-on-exit keeps them too" in keep["desc"]
+    assert "Brave's clear-on-exit" not in keep["desc"]
 
 
 # ---------------------------------------------------------------------------

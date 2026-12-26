@@ -60,6 +60,12 @@
         "XSLTEnabled": false,
         "DefaultJavaScriptOptimizerSetting": 2,
         "SitePerProcess": true,
-        "OriginKeyedProcessesEnabled": true
+        "OriginKeyedProcessesEnabled": true,
+        "ClearBrowsingDataOnExitList": [
+            "browsing_history",
+            "download_history",
+            "cookies_and_other_site_data",
+            "cached_images_and_files"
+        ]
     }
 }
